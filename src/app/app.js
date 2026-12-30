@@ -29,6 +29,20 @@ export const app = {
   labels: { people: 'people', events: 'conversations and asks' },
   sample,
   repair,
+  ai: {
+    queries: [
+      "Who should I follow up with this week, and what should I say?",
+      "Draft a warm first message to a former colleague about a role.",
+      "Write a thank-you note to someone who referred me.",
+      "How do I ask for a referral without making it awkward?",
+      "Which of my contacts have gone quiet, and how do I reconnect kindly?",
+      "How many people at one company should I ask for a referral?",
+      "Turn my last conversation notes into a short follow-up message.",
+      "What should I share with a referrer so they can recommend me well?",
+      "How do I keep in touch with my network when I am not job hunting?",
+      "Summarise my referral activity this month in three sentences.",
+    ],
+  },
   routes: [
     { path: '', label: 'This Week', render: weekScreen },
     { path: 'people', label: 'People', render: peopleScreen },

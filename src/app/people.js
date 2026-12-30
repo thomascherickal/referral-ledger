@@ -16,7 +16,7 @@ export function peopleScreen(ctx) {
   };
   return [
     h('h1', null, 'People'),
-    h('p', { class: 'lead' }, `${people.length} of your first ${TARGETS.people} people.`),
+    h('p', { class: 'lead' }, people.length > TARGETS.people ? `${people.length} people, past your first ${TARGETS.people}.` : `${people.length} of your first ${TARGETS.people} people.`),
     h('progress', { max: TARGETS.people, value: Math.min(people.length, TARGETS.people), 'aria-label': 'People towards twenty' }),
     people.length
       ? h('ul', { class: 'people' }, [...people].sort((a, b) => a.name.localeCompare(b.name)).map((p) => h('li', { class: 'card' },

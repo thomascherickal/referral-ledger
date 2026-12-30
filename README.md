@@ -8,7 +8,7 @@ A private list of people who could refer you, every ask and every thank you. Fre
 
 ## What it does
 
-Keeps your contacts and conversations, guards against asking the same person twice in a week, schedules follow-ups and reminds you to say thank you. It never sends anything.
+Keeps your contacts and conversations, guards against asking the same person twice in a week, schedules follow-ups and reminds you to say thank you. It never sends a message for you.
 
 ## Run it
 

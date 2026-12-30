@@ -20,7 +20,7 @@ Add the people who know your work. Each week, send a warm message or two that le
 
 ## Privacy and offline use
 
-Everything stays in your browser. There is no account, no tracking and no AI, and nothing connects to LinkedIn or your contacts. Deleting a person removes them and their history. After the first visit it works with no connection.
+Everything stays in your browser. There is no account and no tracking, and nothing connects to LinkedIn or your contacts. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. Deleting a person removes them and their history. After the first visit it works with no connection.
 
 ## Install it
 
