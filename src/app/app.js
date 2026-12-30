@@ -29,6 +29,17 @@ export const app = {
   labels: { people: 'people', events: 'conversations and asks' },
   sample,
   repair,
+  explain: {
+    what: "Referral Ledger is a private list of the people who could refer you, every conversation, every ask and a reminder to follow up. It guards against asking the same person twice in a week and reminds you to say thank you. It never sends a message for you.",
+    steps: [
+      "Open People and add someone who knows your work: how you know them and how warm the link is.",
+      "Log each conversation, message or ask from the person's page.",
+      "Each week, open This Week: send a warm message or two and make at most two asks.",
+      "Open Reminders to see who is due a follow-up or a thank-you, and add them to your calendar.",
+      "Keep going until you reach your first 20 people.",
+    ],
+    preview: "people",
+  },
   ai: {
     queries: [
       "Who should I follow up with this week, and what should I say?",

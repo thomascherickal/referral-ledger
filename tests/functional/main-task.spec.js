@@ -22,7 +22,7 @@ const raw = (page) => page.evaluate(() => new Promise((resolve) => {
 
 test('add a person, ask, hit the guard, then delete them without a trace, by keyboard', async ({ page }, info) => {
   await page.clock.install({ time: new Date(2027, 0, 4, 9, 0, 0) });
-  await page.goto('./');
+  await page.goto('./#/');
   await press(page, page.getByRole('button', { name: 'Add a person' }));
   await tabTo(page, page.getByLabel('Name', { exact: true }));
   await page.keyboard.type('Priya Nair');
