@@ -1,0 +1,16 @@
+[
+  ["src/rules/ledger.js", "GUARD_DAYS = 7", "GUARD_DAYS = 8"],
+  ["src/rules/ledger.js", "FOLLOW_UP_DAYS = [3, 7, 14]", "FOLLOW_UP_DAYS = [3, 7, 15]"],
+  ["src/rules/ledger.js", "UPDATE_AFTER = 14", "UPDATE_AFTER = 13"],
+  ["src/rules/ledger.js", "warm: 5", "warm: 4"],
+  ["src/rules/ledger.js", "of(events, personId, 'ask').filter", "of(events, personId).filter"],
+  ["src/rules/ledger.js", "people.size >= 3", "people.size >= 2"],
+  ["src/rules/ledger.js", "r.date >= ask.date", "false"],
+  ["src/rules/ledger.js", "daysBetween(ask.date, today) > FOLLOW_UP_DAYS.at(-1)", "daysBetween(ask.date, today) >= FOLLOW_UP_DAYS.at(-1)"],
+  ["src/rules/ledger.js", "daysBetween(last, today) >= 30", "daysBetween(last, today) >= 0"],
+  ["src/rules/ledger.js", "!p.noSuggest && ", ""],
+  ["src/rules/ledger.js", "if (seen.has(key)) return false;", ""],
+  ["src/rules/files.js", "/^[=+\\-@]/", "/^[=]/"],
+  ["src/rules/files.js", "[...columns, 'last contact']", "[...columns, 'notes']"],
+  ["src/rules/starters.js", "`[${key}]`", "''"]
+]
