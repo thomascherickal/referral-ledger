@@ -167,4 +167,3 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='techno'] .card { border-radius: 8px; border-width: 2px; }
 [data-theme='techno'] .meters li { text-align: left; border: 0; border-left: 4px solid var(--d1); border-radius: 0; background: linear-gradient(90deg, var(--surface2), var(--surface)); }
 [data-theme='techno'] .top { border-radius: 10px; }
-[data-theme='techno'] .list > .card a:not(.btn)::before { content: "~/" / ""; display: inline-block; color: var(--accent2); }
