@@ -7,9 +7,9 @@ progress { width: 100%; height: 0.8rem; accent-color: var(--accent); }
 .list > li, .people > li { overflow-wrap: anywhere; }
 .list a, .people a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 700; }
 .list a.btn { justify-content: center; }
-.due { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; border-left: 6px solid var(--accent2); }
-.due.thanks { border-left-color: var(--good); font-size: 1.1rem; }
+.due { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
+.due.thanks { border-left: 8px solid var(--good); font-size: 1.1rem; }
 .people { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-.people > .card { margin: 0; border-left: 6px solid var(--accent2); }
+.people > .card { margin: 0; }
 .status { display: flex; gap: 0.5rem; align-items: center; }
 textarea { width: 100%; resize: vertical; }
