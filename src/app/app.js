@@ -6,6 +6,23 @@ import { logScreen } from './log.js';
 import { remindersScreen } from './reminders.js';
 import { settingsScreen } from './settings.js';
 import { repair } from './state.js';
+import { LABELS } from './history.js';
+import { suggestions, lastContact } from '../rules/ledger.js';
+import { dayOf } from '../rules/dates.js';
+
+const cap = (word) => word[0].toUpperCase() + word.slice(1);
+const suggested = (r, all) => suggestions(all.people, all.events, dayOf(r.updatedAt)).some((s) => s.person.id === r.id);
+/** The Sample Data tab: people by how you know them, conversations and asks by kind. */
+const sampleView = {
+  sections: [
+    { collection: 'people', title: 'People', groupBy: (r) => cap(r.how),
+      item: (r, all) => ({ title: r.name, lines: [`${r.role} at ${r.company}`, `${r.warmth}. ${lastContact(all.events, r.id) ? `Last contact ${lastContact(all.events, r.id)}.` : 'Never contacted.'} Reach by ${r.contact}.`,
+        r.introduces && `Could introduce me to ${r.introduces}.`, r.talked && `Last talked about: ${r.talked}.`], tags: suggested(r, all) ? ['Who to write to next'] : [] }) },
+    { collection: 'events', title: 'Conversations and asks', groupBy: (r) => LABELS[r.type],
+      item: (r, all) => ({ title: `${all.people.find((p) => p.id === r.personId).name}, ${r.date}`, lines: [r.status && `For ${r.role} at ${r.company}. Status: ${r.status}.`,
+        r.note, r.history.map((s) => `${s.status} on ${s.date}`).join(', ')] }) },
+  ],
+};
 
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 const person = {
@@ -28,6 +45,7 @@ export const app = {
   collections: { people: person, events: event },
   labels: { people: 'people', events: 'conversations and asks' },
   sample,
+  sampleView,
   repair,
   explain: {
     what: "Referral Ledger is a private list of the people who could refer you, every conversation, every ask and a reminder to follow up. It guards against asking the same person twice in a week and reminds you to say thank you. It never sends a message for you.",

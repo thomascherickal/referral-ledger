@@ -1,7 +1,7 @@
 import { h, select } from '../core/dom.js';
 import { today, claim } from './state.js';
 
-const LABELS = { warm: 'Warm message', ask: 'Ask', reply: 'Reply', thanks: 'Thanks', followup: 'Follow-up', update: 'Update' };
+export const LABELS = { warm: 'Warm message', ask: 'Ask', reply: 'Reply', thanks: 'Thanks', followup: 'Follow-up', update: 'Update' };
 const STATUS = ['Waiting', 'Yes', 'No', 'Not now'];
 
 export function history(ctx, events) {

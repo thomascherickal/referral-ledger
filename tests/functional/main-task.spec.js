@@ -8,6 +8,7 @@ async function tabTo(page, locator) {
   }
   throw new Error('not reachable by keyboard');
 }
+test.beforeEach(({ page }) => page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } }))); // tabbing may pass the assistant
 const press = async (page, locator) => {
   await tabTo(page, locator);
   await page.keyboard.press('Enter');
