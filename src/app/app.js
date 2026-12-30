@@ -5,6 +5,7 @@ import { personScreen } from './person.js';
 import { logScreen } from './log.js';
 import { remindersScreen } from './reminders.js';
 import { settingsScreen } from './settings.js';
+import { repair } from './state.js';
 
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 const person = {
@@ -27,6 +28,7 @@ export const app = {
   collections: { people: person, events: event },
   labels: { people: 'people', events: 'conversations and asks' },
   sample,
+  repair,
   routes: [
     { path: '', label: 'This Week', render: weekScreen },
     { path: 'people', label: 'People', render: peopleScreen },

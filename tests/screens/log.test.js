@@ -62,6 +62,22 @@ describe('logging', () => {
     submit();
     expect($('[role=alert]').textContent).not.toContain('about');
   });
+  it('keeps a sample person you have logged about, and leaves no history without one', async () => {
+    const ctx = await start('person/sample-priya', { sample: true });
+    type($('.status select'), 'Yes', 'change');
+    await settle();
+    go(ctx, 'log/sample-lee');
+    submit();
+    await settle();
+    click('Remove sample data');
+    await settle();
+    expect(ctx.store.data.people.map((p) => p.id)).toEqual(['sample-priya', 'sample-lee']);
+    expect(ctx.app.repair({ people: [], events: [{ personId: 'gone' }] }).events).toEqual([]);
+    for (const path of ['', 'people', 'reminders', 'person/sample-priya']) {
+      go(ctx, path);
+      expect($('h1')).not.toBeNull();
+    }
+  });
   it('dates each status change', async () => {
     const ctx = await start('person/sample-priya', { sample: true });
     type($('.status select'), 'Yes', 'change');

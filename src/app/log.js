@@ -1,6 +1,6 @@
 import { h, fill, button, field, select } from '../core/dom.js';
 import { guard, crowded } from '../rules/ledger.js';
-import { today, newEvent } from './state.js';
+import { today, newEvent, claim } from './state.js';
 
 const TYPES = [['warm', 'Warm message'], ['ask', 'Ask'], ['reply', 'Reply'], ['thanks', 'Thanks'], ['followup', 'Follow-up'], ['update', 'Update']];
 
@@ -24,10 +24,13 @@ export function logScreen(ctx, [personId, wanted = 'warm']) {
   date.addEventListener('change', show);
   const store = async () => {
     const ask = type.value === 'ask';
-    await ctx.store.update((d) => d.events.push(newEvent(ctx, {
+    await ctx.store.update((d) => {
+      claim(d, personId);
+      d.events.push(newEvent(ctx, {
       personId, type: type.value, date: date.value || today(ctx), note: note.value.trim(), link: link.value.trim(),
       ...(ask ? { company: company.value.trim(), role: role.value.trim() } : {}),
-    })));
+      }));
+    });
     if (ask && crowded(events, company.value, personId, date.value)) ctx.toast('Three or more people asked about this company in 30 days.');
     else ctx.toast('Logged.');
     ctx.go(`person/${personId}`);

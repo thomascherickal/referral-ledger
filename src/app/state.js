@@ -15,6 +15,17 @@ export const newEvent = (ctx, fields) => ({
 
 export const nameOf = (ctx, id) => ctx.store.data.people.find((p) => p.id === id).name;
 
+/** Anything you log about a sample person makes them yours. */
+export function claim(doc, personId) {
+  doc.people.find((p) => p.id === personId).sample = false;
+}
+
+/** History never outlives its person. */
+export function repair(doc) {
+  doc.events = doc.events.filter((e) => doc.people.some((p) => p.id === e.personId));
+  return doc;
+}
+
 /** Removes a person and everything about them. Undo holds it in memory for ten seconds only. */
 export async function removePerson(ctx, id) {
   let person;
